@@ -12,7 +12,7 @@ sys.path.insert(0, str(APP_DIR))
 
 import streamlit as st  # noqa: E402
 
-st.set_page_config(page_title="Data Quality Intelligence Lab", page_icon="🧪", layout="wide",
+st.set_page_config(page_title="Data Quality Intelligence Lab", layout="wide",
                    initial_sidebar_state="expanded")
 
 import views  # noqa: E402
