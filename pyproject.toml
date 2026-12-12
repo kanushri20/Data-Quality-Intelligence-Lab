@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dqil"
+version = "0.1.0"
+description = "Data Quality Intelligence Lab: measure, diagnose and remediate the impact of data quality on ML performance."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy", "pandas", "scikit-learn", "imbalanced-learn", "xgboost",
+  "scipy", "statsmodels", "matplotlib", "plotly", "pyyaml",
+  "joblib", "reportlab", "openpyxl",
+]
+
+[project.optional-dependencies]
+app = ["streamlit"]
+tracking = ["mlflow"]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::UserWarning", "ignore::FutureWarning", "ignore::DeprecationWarning"]

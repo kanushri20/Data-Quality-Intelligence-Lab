@@ -1,0 +1,23 @@
+# Full experiment. Needs internet for adult / bank_marketing / creditcard (OpenML). ~hours on a laptop.
+datasets: [synthetic, breast_cancer, adult, bank_marketing, creditcard]
+max_rows: 8000            # stratified subsample for tractable runs; set null for full data
+seeds: [0, 1, 2, 3, 4]
+test_size: 0.3
+n_jobs: 1
+metric: f1
+models: [logreg, tree, rf, xgb, mlp]
+strategies: [impute_mean, impute_knn, impute_iterative, outlier_clip, outlier_robust, outlier_yeojohnson,
+             dedup_exact, dedup_near, cat_normalize, imb_class_weight, imb_ros, imb_smote, label_clean, drop_leaky, full]
+ablation_strategies: [full-dedup, full-clip, full-catnorm, full-labelclean, full-leakdrop]
+ablation_scenarios: [multi]
+scenarios:                       # E1-E8 of the project spec + category noise + leakage
+  - {name: E1, specs: [{type: missing, rate: 0.05}]}
+  - {name: E2, specs: [{type: missing, rate: 0.10}]}
+  - {name: E3, specs: [{type: missing, rate: 0.20}]}
+  - {name: E4, specs: [{type: label_noise, rate: 0.05}]}
+  - {name: E5, specs: [{type: label_noise, rate: 0.10}]}
+  - {name: E6, specs: [{type: duplicates, rate: 0.15}]}
+  - {name: E7, specs: [{type: outliers, rate: 0.02, magnitude: 8}]}
+  - {name: E8, specs: [{type: missing, rate: 0.10}, {type: label_noise, rate: 0.05}, {type: duplicates, rate: 0.10}, {type: outliers, rate: 0.01}]}
+  - {name: E9, specs: [{type: category_noise, rate: 0.2}]}
+  - {name: E10, specs: [{type: leakage, strength: 0.97}]}

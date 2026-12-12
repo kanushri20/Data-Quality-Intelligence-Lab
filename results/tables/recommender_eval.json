@@ -1,0 +1,69 @@
+{
+  "0.0": {
+    "recommender_gain": 0.0344732312453146,
+    "oracle_gain": 0.07528617483638562,
+    "best_fixed_gain": 0.043989440359783805,
+    "best_fixed_strategy": "full",
+    "random_gain": 0.007218563252744578,
+    "no_treatment_gain": 0.0,
+    "n_decisions": 450,
+    "regret_recommender": 0.04081294359107102,
+    "regret_best_fixed": 0.03129673447660182,
+    "top1_agreement_with_oracle": 0.33555555555555555,
+    "picks": {
+      "full": 129,
+      "imb_smote": 88,
+      "imb_class_weight": 88,
+      "impute_knn": 56,
+      "label_clean": 32,
+      "outlier_clip": 27,
+      "outlier_robust": 16,
+      "dedup_exact": 6,
+      "drop_leaky": 4,
+      "cat_normalize": 4
+    },
+    "rule_based_gain": 0.04142003131836873,
+    "vs_best_fixed": {
+      "n": 450,
+      "mean_diff": -0.009516209114469203,
+      "ci_low": -0.021567312571755065,
+      "ci_high": 0.0017311142723766824,
+      "p_ttest": 0.10843672697487314,
+      "p_wilcoxon": 0.00044368496597577833,
+      "cohens_dz": -0.07582366499256148
+    }
+  },
+  "0.01": {
+    "recommender_gain": 0.029380686758072937,
+    "oracle_gain": 0.07528617483638562,
+    "best_fixed_gain": 0.043989440359783805,
+    "best_fixed_strategy": "full",
+    "random_gain": 0.007218563252744578,
+    "no_treatment_gain": 0.0,
+    "n_decisions": 450,
+    "regret_recommender": 0.045905488078312684,
+    "regret_best_fixed": 0.03129673447660182,
+    "top1_agreement_with_oracle": 0.29777777777777775,
+    "picks": {
+      "imb_class_weight": 101,
+      "imb_smote": 88,
+      "full": 74,
+      "impute_knn": 54,
+      "label_clean": 52,
+      "outlier_clip": 35,
+      "outlier_robust": 26,
+      "dedup_exact": 12,
+      "cat_normalize": 8
+    },
+    "rule_based_gain": 0.04142003131836873,
+    "vs_best_fixed": {
+      "n": 450,
+      "mean_diff": -0.01460875360171087,
+      "ci_low": -0.027445221053092217,
+      "ci_high": -0.0027226815125058735,
+      "p_ttest": 0.019198353518569872,
+      "p_wilcoxon": 0.016888943197228626,
+      "cohens_dz": -0.1107866282409727
+    }
+  }
+}

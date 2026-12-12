@@ -1,0 +1,21 @@
+# Reduced configuration (offline datasets only, 3 seeds, fewer strategies). Used to produce results shipped in /results.
+datasets: [synthetic, synthetic_imbalanced, breast_cancer]
+max_rows: 2500
+seeds: [0, 1, 2]
+test_size: 0.3
+n_jobs: 1
+metric: f1
+models: [logreg, tree, rf, xgb, mlp]
+strategies: [impute_knn, outlier_clip, outlier_robust, dedup_exact, cat_normalize, imb_class_weight, imb_smote, label_clean, drop_leaky, full]
+ablation_strategies: [full-dedup, full-clip, full-catnorm, full-labelclean, full-leakdrop]
+ablation_scenarios: [multi]
+scenarios:
+  - {name: missing_0.05, specs: [{type: missing, rate: 0.05}]}
+  - {name: missing_0.2, specs: [{type: missing, rate: 0.20}]}
+  - {name: label_noise_0.05, specs: [{type: label_noise, rate: 0.05}]}
+  - {name: label_noise_0.1, specs: [{type: label_noise, rate: 0.10}]}
+  - {name: duplicates_0.15, specs: [{type: duplicates, rate: 0.15}]}
+  - {name: outliers_0.02, specs: [{type: outliers, rate: 0.02, magnitude: 8}]}
+  - {name: category_noise_0.2, specs: [{type: category_noise, rate: 0.2}]}
+  - {name: leakage_0.97, specs: [{type: leakage, strength: 0.97}]}
+  - {name: multi, specs: [{type: missing, rate: 0.10}, {type: label_noise, rate: 0.05}, {type: duplicates, rate: 0.10}, {type: outliers, rate: 0.01}]}
