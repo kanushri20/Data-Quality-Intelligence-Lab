@@ -1,0 +1,17 @@
+# Streamlit settings used both locally and in deployment (Docker, Streamlit Community Cloud, Render, ...).
+[server]
+maxUploadSize = 50          # MB; matches MAX_UPLOAD_MB in src/dqil/ingestion/validate.py
+headless = true             # never try to open a browser on a server
+enableXsrfProtection = true
+fileWatcherType = "none"    # faster and quieter in production
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "light"
+primaryColor = "#4F46E5"
+font = "sans serif"
+
+[client]
+toolbarMode = "minimal"

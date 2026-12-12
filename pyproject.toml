@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dqil"
-version = "0.1.0"
+version = "0.2.0"
 description = "Data Quality Intelligence Lab: measure, diagnose and remediate the impact of data quality on ML performance."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-app = ["streamlit"]
+app = ["streamlit>=1.68"]
 tracking = ["mlflow"]
 dev = ["pytest"]
 
