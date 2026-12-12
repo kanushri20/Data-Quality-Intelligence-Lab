@@ -1,4 +1,4 @@
-# 🧪 Data Quality Intelligence Lab
+# Data Quality Intelligence Lab
 
 ### Find the messy data that is quietly breaking your model, then prove which fix actually works.
 
@@ -10,7 +10,7 @@ measure their damage, and tests every cleaning strategy on clean held-out data s
 
 ---
 
-## ✨ What you get
+## What you get
 
 - **Point-and-click dashboard.** Load a sample dataset or upload your own CSV or Excel file. No code needed.
 - **Instant diagnosis.** A 0–100 quality score, missing-value heatmaps, duplicate and outlier checks, label-noise estimates, leakage detection, and a suggested fix.
@@ -21,7 +21,7 @@ measure their damage, and tests every cleaning strategy on clean held-out data s
 
 ---
 
-## 🚀 Quick start (about 3 minutes)
+## Quick start (about 3 minutes)
 
 You need **Python 3.10 or newer**. Check with `python --version` (or `python3 --version` on Mac/Linux).
 
@@ -57,7 +57,7 @@ streamlit run app/dashboard.py
 
 Open **http://localhost:8501** in your browser (the app does not open a window by itself). Stop it any time with `Ctrl + C`.
 
-> 💡 Always start the app from the project folder, so the settings in `.streamlit/config.toml` are applied.
+> Always start the app from the project folder, so the settings in `.streamlit/config.toml` are applied.
 
 **Want to check that everything works?** Run the test suite (about 20 seconds):
 
@@ -70,7 +70,7 @@ Or, if you have `make`: `make install`, `make test`, `make run`.
 
 ---
 
-## 🧭 A tour of the dashboard
+## A tour of the dashboard
 
 The sidebar walks you through a simple path. Start at the top and work down.
 
@@ -92,7 +92,7 @@ The sidebar walks you through a simple path. Start at the top and work down.
 
 ---
 
-## 📂 Use your own data
+## Use your own data
 
 Upload a **CSV, TSV, or Excel** file (up to **50 MB**) on the Overview page. The dashboard checks it for you and tells you, in plain words, if something needs fixing:
 
@@ -109,7 +109,7 @@ Your original file is **never modified**. Everything runs on the copy loaded int
 
 ---
 
-## 🧪 Run experiments from the command line
+## Run experiments from the command line
 
 The dashboard is great for exploring. For the full, reproducible study, use the experiment runner:
 
@@ -126,7 +126,7 @@ Results land in `results/` (tables, figures, and `reports/research_report.pdf`).
 
 ---
 
-## 🐳 Deploy in one of three ways
+## Deploy in one of three ways
 
 | Option | Best for | Steps |
 |---|---|---|
@@ -138,7 +138,7 @@ Step-by-step instructions, including troubleshooting, are in **[docs/DEPLOY.md](
 
 ---
 
-## 🗂️ Project layout
+## Project layout
 
 ```
 app/                  Streamlit dashboard (views, charts, state, theme)
@@ -156,7 +156,7 @@ Dockerfile, Procfile  Deployment files
 
 ---
 
-## 🔬 How it stays honest
+## How it stays honest
 
 - **The test set is never corrupted and never used to fit anything.** Every measurement is made on clean held-out data.
 - **Corruption touches the training split only**, so duplicates cannot leak across the split.
@@ -167,7 +167,7 @@ Dockerfile, Procfile  Deployment files
 
 ---
 
-## 📊 What the shipped study found
+## What the shipped study found
 
 The reduced study uses three datasets, five models, three seeds and nine corruption scenarios (5,175 model fits). Three seeds means low statistical power, so treat these as **exploratory**.
 
@@ -179,7 +179,7 @@ The reduced study uses three datasets, five models, three seeds and nine corrupt
 
 ---
 
-## ⚠️ Limitations
+## Limitations
 
 - The shipped results use synthetic data plus one small real dataset. The Adult, Bank Marketing and Credit Card Fraud loaders exist but were **not run** here (no internet in the build environment). Run `configs/experiment_config.yaml` to produce them.
 - Corruptions are synthetic, and MCAR/MAR missingness is simple. Findings may not transfer to naturally messy data.
@@ -188,7 +188,7 @@ The reduced study uses three datasets, five models, three seeds and nine corrupt
 
 ---
 
-## 🧑‍💻 Use it from Python
+## Use it from Python
 
 ```python
 from dqil.ingestion.loader import load_builtin
@@ -209,7 +209,7 @@ Install the library itself with `pip install -e ".[app,dev]"` from the project f
 
 ---
 
-## 📄 More
+## More
 
 - [docs/methodology.md](docs/methodology.md): definitions, hypotheses and design rationale
 - [docs/DEPLOY.md](docs/DEPLOY.md): running and deploying, step by step
