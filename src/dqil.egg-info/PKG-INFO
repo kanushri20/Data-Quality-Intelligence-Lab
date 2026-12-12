@@ -1,0 +1,30 @@
+Metadata-Version: 2.4
+Name: dqil
+Version: 0.1.0
+Summary: Data Quality Intelligence Lab: measure, diagnose and remediate the impact of data quality on ML performance.
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: numpy
+Requires-Dist: pandas
+Requires-Dist: scikit-learn
+Requires-Dist: imbalanced-learn
+Requires-Dist: xgboost
+Requires-Dist: scipy
+Requires-Dist: statsmodels
+Requires-Dist: matplotlib
+Requires-Dist: plotly
+Requires-Dist: pyyaml
+Requires-Dist: joblib
+Requires-Dist: reportlab
+Requires-Dist: openpyxl
+Provides-Extra: app
+Requires-Dist: streamlit; extra == "app"
+Provides-Extra: tracking
+Requires-Dist: mlflow; extra == "tracking"
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Dynamic: license-file
+
+# Data-Quality-Intelligence-Lab
+
