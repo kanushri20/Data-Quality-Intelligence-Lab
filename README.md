@@ -208,7 +208,7 @@ print(results.groupby(["scenario", "strategy"])["f1"].mean())
 Install the library itself with `pip install -e ".[app,dev]"` from the project folder.
 
 ---
-
+Technical Paper: ![docs/Technical_paper.pdf](docs/Technical_paper.pdf)
 ## More
 
 - [docs/methodology.md](docs/methodology.md): definitions, hypotheses and design rationale
