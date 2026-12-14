@@ -10,7 +10,8 @@ from .report import build_pdf, export_tables
 
 
 def analyze_results(df: pd.DataFrame, outdir: str = "results", metric: str = "f1", pdf_path: str | None = "reports/research_report.pdf",
-                    title: str = "Data Quality Intelligence Lab: Experimental Report") -> dict:
+                    title: str = "Data Quality Intelligence Lab: Experimental Report",
+                    extra_sections: list | None = None) -> dict:
     out = Path(outdir); (out / "figures").mkdir(parents=True, exist_ok=True); (out / "tables").mkdir(parents=True, exist_ok=True)
     d = A.ok(df)
     tabs: dict[str, pd.DataFrame] = {}
@@ -51,7 +52,7 @@ def analyze_results(df: pd.DataFrame, outdir: str = "results", metric: str = "f1
     if pdf_path:
         Path(pdf_path).parent.mkdir(parents=True, exist_ok=True)
         deg = tabs["degradation"]
-        secs = [{"heading": "1. Setup", "text": f"{d.dataset.nunique()} dataset(s), {d.scenario.nunique()} scenarios, {d.model.nunique()} models, "
+        secs = list(extra_sections or []) + [{"heading": "1. Setup", "text": f"{d.dataset.nunique()} dataset(s), {d.scenario.nunique()} scenarios, {d.model.nunique()} models, "
                  f"{d.strategy.nunique()} remediation strategies, {d.seed.nunique()} seeds; {len(d):,} successful fits (primary metric: {metric}). "
                  "Corruption is applied to training data only; evaluation is on a clean held-out test set; all preprocessing statistics are learned from training data only."}]
         if len(deg):

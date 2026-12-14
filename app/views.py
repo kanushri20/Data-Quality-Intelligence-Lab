@@ -26,6 +26,7 @@ from dqil.remediation.strategies import STRATEGY_LIBRARY
 from dqil.reporting.pipeline import analyze_results
 from dqil.statistics import analysis as A
 from dqil.statistics.recommender import rule_based_choice
+from dqil.reporting.report import build_pdf
 
 STRATEGY_CHOICES = [s for s in STRATEGY_LIBRARY if s != "baseline" and not s.startswith("full-")]
 DEFAULT_STRATEGIES = ["impute_knn", "outlier_clip", "label_clean", "full"]
@@ -542,6 +543,26 @@ def _show_statistics(tables: dict, errors: dict):
 
 
 # =============================================================== Export
+
+def dataset_sections(data: dict) -> list[dict]:
+    """PDF sections describing the loaded dataset's data quality (works for uploads and samples)."""
+    rep = get_profile(data["X"], data["yc"], data["target"])
+    s = rep.summary()
+    dims = pd.DataFrame({"dimension": list(rep.dimension_scores.keys()),
+                         "score": [round(float(v), 3) for v in rep.dimension_scores.values()]})
+    issues = rep.issues_frame()
+    sections = [{
+        "heading": f"0. Dataset diagnostics: {data['name']}",
+        "text": (f"{s['records']:,} rows, {s['features']} feature columns, {s['missing_pct']:.2f}% missing cells, "
+                 f"{s['duplicate_records']:,} duplicate rows. Quality score {s['quality_score']:.0f}/100. "
+                 f"Target column: {data['target']}."),
+        "table": dims,
+    }]
+    if len(issues):
+        sections.append({"heading": "0b. Findings", "table": issues[["severity", "message"]]})
+    sections.append({"heading": "0c. Column statistics", "table": rep.column_stats})
+    return sections
+
 def reports():
     page_header("Reports & downloads", "Export tables, diagnostics and a full PDF report built from your results.",
                 kicker="Export")
@@ -572,22 +593,32 @@ def reports():
                 st.caption("Source: " + ("this session" if sess is not None else "shipped study"))
     with c[2]:
         with st.container(border=True):
-            st.markdown("**PDF research report**")
-            if results_df is None:
-                st.caption("Needs results. Run an experiment first.")
+            st.markdown("**PDF report**")
+            if data is None and results_df is None:
+                st.caption("Load a dataset or run an experiment first.")
             elif st.button("Build PDF report", key="btn_pdf"):
-                with st.spinner("Building tables, figures and the PDF..."):
+                with st.spinner("Building the PDF..."):
                     try:
                         with tempfile.TemporaryDirectory() as tmp:
-                            analyze_results(results_df, tmp, "f1", f"{tmp}/report.pdf")
-                            st.session_state["pdf_bytes"] = Path(f"{tmp}/report.pdf").read_bytes()
+                            path = f"{tmp}/report.pdf"
+                            if results_df is None:
+                                # Dataset only: no experiment has been run yet
+                                build_pdf(path, f"Data quality report: {stem}", dataset_sections(data))
+                            else:
+                                # Dataset diagnostics first, then the experiment results
+                                extra = dataset_sections(data) if data is not None else None
+                                title = f"Data quality report: {stem}" if data is not None else "DQIL experimental report"
+                                analyze_results(results_df, tmp, "f1", path, title=title, extra_sections=extra)
+                            st.session_state["pdf_bytes"] = Path(path).read_bytes()
                     except Exception as e:
                         st.session_state.pop("pdf_bytes", None)
                         st.error(f"Could not build the report: {e}")
+                st.caption("Contents: " + ("dataset diagnostics + " if data is not None else "")
+                           + ("experiment results (" + ("this session" if sess is not None else "shipped study") + ")"
+                              if results_df is not None else "no experiment results yet"))
             if st.session_state.get("pdf_bytes"):
                 st.download_button("Download PDF", st.session_state["pdf_bytes"], file_name=f"{stem}_report.pdf",
                                    mime="application/pdf", key="dl_pdf")
-
     st.divider()
     if st.button("Clear the loaded dataset and results", key="btn_reset"):
         clear_data()

@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 SUPPORTED_EXTENSIONS = (".csv", ".tsv", ".xlsx", ".xls")
-MAX_UPLOAD_MB = 50
+MAX_UPLOAD_MB = 200
 MIN_ROWS = 30            # below this, train/test splits and statistics are not meaningful
 WARN_ROWS = 100_000      # above this, profiling and experiments get slow; warn, do not block
 MAX_CLASSES = 20         # more distinct target values than this usually means regression or an ID column
