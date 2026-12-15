@@ -59,7 +59,7 @@ Open **http://localhost:8501** in your browser (the app does not open a window b
 
 > Always start the app from the project folder, so the settings in `.streamlit/config.toml` are applied.
 
-**Want to check that everything works?** Run the test suite (about 20 seconds):
+**Want to check that everything works?** Run the test suite (about 30 seconds):
 
 ```bash
 pip install -r requirements-dev.txt
